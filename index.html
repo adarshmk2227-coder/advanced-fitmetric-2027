@@ -1,0 +1,1707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#159B72">
+<meta name="mobile-web-app-capable" content="yes">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Fitmetric 2027</title>
+
+<style>
+:root {
+  --green: #087f5b;
+  --mint: #e8f7f0;
+  --dark: #183b30;
+  --muted: #71847b;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f9f6;
+  color: var(--dark);
+}
+
+header {
+  padding: 22px 18px;
+  background: var(--white);
+  border-bottom: 1px solid #e6eee9;
+}
+
+header h2 {
+  margin: 0;
+  color: var(--green);
+  font-size: 21px;
+}
+
+header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+main {
+  padding: 18px;
+  padding-bottom: 95px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #087f5b, #20a477);
+  color: white;
+  padding: 23px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  margin: 0 0 9px;
+  font-size: 24px;
+}
+
+.welcome p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: .9;
+}
+
+.section-title {
+  margin: 24px 0 14px;
+  font-size: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  align-items: stretch;
+}
+
+.feature {
+  min-width: 0;
+  min-height: 150px;
+}
+
+.feature {
+  background: white;
+  border-radius: 17px;
+  padding: 17px;
+  border: 1px solid #e7efe9;
+  cursor: pointer;
+  min-height: 135px;
+}
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.feature strong {
+  display: block;
+  font-size: 14px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 19px;
+  margin-bottom: 16px;
+  border: 1px solid #e7efe9;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce8e1;
+  border-radius: 11px;
+  font-size: 15px;
+  background: white;
+  color: var(--dark);
+}
+
+.calculate {
+  width: 100%;
+  margin-top: 19px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.result {
+  display: none;
+  margin-top: 18px;
+  padding: 17px;
+  background: var(--mint);
+  border-radius: 13px;
+}
+
+.result h2 {
+  color: var(--green);
+  margin: 8px 0;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 11px 4px;
+  border-top: 1px solid #e5eee8;
+}
+
+.bottom-nav button {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bottom-nav button span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.bottom-nav button.active {
+  color: var(--green);
+  font-weight: bold;
+}
+  #calorieSearch,
+#calorieServing {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#calorieFoodResults {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#calorieFoodResults button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🌿 Advanced Fitmetric 2027</h2>
+  <p>Your personal health information companion</p>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="welcome">
+    <h1>Welcome to Fitmetric!</h1>
+    <p>Explore health calculators and discover nutritional information in one place.</p>
+  </div>
+
+  <h3 class="section-title">Explore Features</h3>
+
+  <div class="grid">
+    <div class="feature" onclick="showPage('bmi')">
+      <div class="feature-icon">📊</div>
+      <strong>BMI Calculator</strong>
+      <p>Explore adult BMI information.</p>
+    </div>
+
+    <div class="feature" onclick="showPage('bmr')">
+      <div class="feature-icon">🔥</div>
+      <strong>BMR Calculator</strong>
+      <p>Learn about resting energy estimates.</p>
+    </div>
+
+    <div class="feature" onclick="showPage('tdee')">
+      <div class="feature-icon">⚡</div>
+      <strong>TDEE Calculator</strong>
+      <p>Explore estimated daily energy use.</p>
+    </div>
+
+    <div class="feature" onclick="showPage('daily')">
+  <div class="feature-icon">📅</div>
+  <strong>Your Daily Calorie Monitor</strong>
+  <p>Track your daily food and drink entries in one place.</p>
+    </div>
+    
+  <div class="feature" onclick="showPage('calorie')">
+    <div class="feature-icon">🍽️</div>
+    <strong>Calorie Calculator</strong>
+    <p>Calculate nutrition for your food portions.</p>
+  </div>  
+
+<div class="feature" onclick="showPage('macro')">
+  <div class="feature-icon">🥑</div>
+  <strong>Macro Calculator</strong>
+  <p>Explore protein, carbohydrates and fat.</p>
+</div>
+
+  </div>
+</section>
+
+<section class="page" id="bmi">
+  <div class="welcome">
+    <h1>BMI Calculator</h1>
+    <p>Explore the adult Body Mass Index calculation.</p>
+  </div>
+
+  <div class="card">
+    <h3>Enter Measurements</h3>
+
+    <label>Age (years)</label>
+    <input type="number" id="bmiAge" placeholder="Enter age">
+
+    <label>Height (cm)</label>
+    <input type="number" id="bmiHeight" placeholder="Example: 175">
+
+    <label>Weight (kg)</label>
+    <input type="number" id="bmiWeight" placeholder="Example: 70">
+
+    <button class="calculate" onclick="calculateBMI()">
+      Calculate BMI
+    </button>
+
+    <div class="result" id="bmiResult">
+      <p>Your calculated BMI</p>
+      <h2 id="bmiValue">0</h2>
+      <strong id="bmiCategory"></strong>
+      <p class="note" id="bmiNote"></p>
+    </div>
+
+    <p class="note">
+      Adult BMI interpretation is not suitable for children or teenagers.
+      For people under 18, age- and sex-specific growth assessment is needed.
+    </p>
+  </div>
+</section>
+
+<
+<section class="page" id="bmr">
+  <div class="welcome">
+    <h1>BMR Calculator 🔥</h1>
+    <p>Estimate resting energy expenditure using an adult calculation.</p>
+  </div>
+
+  <div class="card">
+    <h3>Enter Your Information</h3>
+
+    <label>Age (years)</label>
+    <input type="number" id="bmrAge" placeholder="Enter age">
+
+    <label>Sex used by the equation</label>
+    <select id="bmrSex">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label>Height (cm)</label>
+    <input type="number" id="bmrHeight" placeholder="Example: 175">
+
+    <label>Weight (kg)</label>
+    <input type="number" id="bmrWeight" placeholder="Example: 70">
+
+    <button class="calculate" onclick="calculateBMR()">
+      Calculate BMR
+    </button>
+
+    <div class="result" id="bmrResult">
+      <p>Estimated resting energy expenditure</p>
+      <h2 id="bmrValue">0 kcal/day</h2>
+      <p class="note" id="bmrDescription"></p>
+    </div>
+
+    <p class="note">
+      This equation is intended for adults aged 18 and over.
+      It provides an estimate, not a medical measurement or daily
+      calorie prescription.
+    </p>
+  </div>
+</section>
+
+
+
+<section class="page" id="tdee">
+  <div class="welcome">
+    <h1>TDEE Calculator ⚡</h1>
+    <p>Explore estimated daily energy expenditure.</p>
+  </div>
+
+  <div class="card">
+    <h3>Enter Your Information</h3>
+
+    <label>Age (years)</label>
+    <input type="number" id="tdeeAge" placeholder="Enter age">
+
+    <label>Sex used by the equation</label>
+    <select id="tdeeSex">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label>Height (cm)</label>
+    <input type="number" id="tdeeHeight" placeholder="Example: 175">
+
+    <label>Weight (kg)</label>
+    <input type="number" id="tdeeWeight" placeholder="Example: 70">
+
+    <label>Activity Level</label>
+    <select id="tdeeActivity">
+      <option value="1.2">Sedentary – Little activity</option>
+      <option value="1.375">Light activity</option>
+      <option value="1.55">Moderate activity</option>
+      <option value="1.725">High activity</option>
+      <option value="1.9">Very high activity</option>
+    </select>
+
+    <button class="calculate" onclick="calculateTDEE()">
+      Calculate TDEE
+    </button>
+
+    <div class="result" id="tdeeResult">
+      <p>Estimated daily energy expenditure</p>
+      <h2 id="tdeeValue">0 kcal/day</h2>
+      <p class="note" id="tdeeDescription"></p>
+    </div>
+
+    <p class="note">
+      This estimate is intended for adults aged 18 and over.
+      Activity categories are approximate. This result is not a
+      recommended food intake or medical measurement.
+    </p>
+  </div>
+</section>
+
+  <section class="page" id="calorie">
+
+  <div class="welcome">
+    <h1>Calorie Calculator 🍽️</h1>
+    <p>Explore the nutrition of your favourite foods.</p>
+  </div>
+
+  <div class="card">
+    <h3>Search Food</h3>
+
+    <input
+      type="search"
+      id="calorieSearch"
+      oninput="searchCalorieFood()"
+      placeholder="Search rice, dosa, egg, chicken..."
+      autocomplete="off"
+    >
+
+    <div id="calorieFoodResults">
+      <p class="note">Search for a food to get started.</p>
+    </div>
+  </div>
+
+  <div class="card" id="calorieFoodDetails" style="display:none">
+
+    <h3 id="calorieSelectedName">Selected Food</h3>
+
+    <label for="calorieServing">Choose Serving Size</label>
+    <select id="calorieServing"></select>
+
+<button
+  class="calculate"
+  id="calorieCalculateBtn"
+  onclick="calculateFoodNutrition()"
+>
+  Calculate Nutrition
+</button>
+
+    <div class="result" id="calorieNutritionResult" style="display:none">
+
+      <h3>Nutrition Information</h3>
+      <h2 id="calorieValue">0 kcal</h2>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <small>Protein</small>
+          <strong id="calorieProtein">0 g</strong>
+        </div>
+
+        <div class="result-box">
+          <small>Carbohydrates</small>
+          <strong id="calorieCarbs">0 g</strong>
+        </div>
+
+        <div class="result-box">
+          <small>Total Fat</small>
+          <strong id="calorieFat">0 g</strong>
+        </div>
+
+        <div class="result-box">
+          <small>Fibre</small>
+          <strong id="calorieFiber">0 g</strong>
+        </div>
+      </div>
+
+      <p class="note" id="calorieSource"></p>
+
+    </div>
+  </div>
+
+  </section>
+<section class="page" id="daily">
+
+  <div class="welcome">
+    <h1>Your Daily Calorie Monitor 🍽️</h1>
+    <p>Keep a personal record of your daily food and drinks.</p>
+  </div>
+
+  <div class="card">
+
+    <h2>Today's Food Diary</h2>
+
+    <h3 id="dailyDate"></h3>
+
+    <div class="result-box">
+      <small>Total recorded calories</small>
+      <strong id="dailyTotal">0 kcal</strong>
+    </div>
+
+    <h3>Add Food or Drink</h3>
+
+    <input
+      type="text"
+      id="dailyFoodSearch"
+      placeholder="Search your food database"
+      oninput="searchDailyFood()"
+    >
+
+    <div id="dailyFoodResults"></div>
+
+
+    <label for="dailyMeal">Meal category</label>
+
+    <select id="dailyMeal">
+      <option value="Breakfast">Breakfast</option>
+      <option value="Lunch">Lunch</option>
+      <option value="Dinner">Dinner</option>
+      <option value="Snacks">Snacks</option>
+      <option value="Drinks">Drinks</option>
+    </select>
+
+    <label for="dailyQuantity">Quantity (g or ml)</label>
+
+    <input
+      type="number"
+      id="dailyQuantity"
+      placeholder="Enter quantity"
+      min="0"
+      step="1"
+    >
+
+    <button class="calculate" onclick="addDailyFood()">
+      Save Food Entry
+    </button>
+
+    <div id="dailyFoodMessage"></div>
+
+  </div>
+
+  <div class="card">
+    <h2>Today's Entries</h2>
+    <div id="dailyFoodEntries"></div>
+  </div>
+
+</section>
+  
+<section class="page" id="macro">
+  <div class="welcome">
+    <h1>Macro Calculator 🥑</h1>
+    <p>Explore protein, carbohydrates and fat.</p>
+  </div>
+  <div class="card">
+    <h2>Macro Calculator</h2>
+    <p class="note">
+        Learn about the three main macronutrients
+        and the roles they play in the body.
+    </p>
+
+        </p>
+
+    <h3>🥗 Check Food Macros</h3>
+
+    <p class="note">
+        Search for a food to see its protein,
+        carbohydrates and fat.
+    </p>
+
+    <input
+        type="text"
+        id="macroSearch"
+        placeholder="Search food..."
+        oninput="searchMacroFood()"
+    >
+
+    <div id="macroFoodResults"></div>
+
+    <div id="macroFoodDetails" style="display:none;">
+
+        <h3 id="macroSelectedName"></h3>
+
+        <label for="macroServing">Serving size</label>
+
+        <select id="macroServing">
+            <option value="50">50 g</option>
+            <option value="100" selected>100 g</option>
+            <option value="150">150 g</option>
+            <option value="200">200 g</option>
+            <option value="250">250 g</option>
+            <option value="300">300 g</option>
+            <option value="400">400 g</option>
+            <option value="500">500 g</option>
+        </select>
+
+        <button
+            class="calculate"
+            onclick="calculateMacroNutrition()"
+        >
+            Calculate Macros
+        </button>
+
+        <div id="macroNutritionResult" style="display:none;">
+
+            <h3>Nutrition Results</h3>
+
+            <p>Protein: <strong id="macroProtein"></strong></p>
+            <p>Carbohydrates: <strong id="macroCarbs"></strong></p>
+            <p>Fat: <strong id="macroFat"></strong></p>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🍗 Protein</h3>
+            Protein helps the body build and repair
+            muscles and other tissues.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🍚 Carbohydrates</h3>
+        <p>
+            Carbohydrates are an important source
+            of energy for the body and brain.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🥑 Fats</h3>
+        <p>
+            Healthy fats support cell function,
+            hormone production and vitamin absorption.
+        </p>
+    </div>
+
+    <p class="note">
+        Nutritional needs vary with age, growth,
+        activity and individual health. This guide
+        is educational, not a personalised diet plan.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="showPage('home',this)">
+    <span>🏠</span>Home
+  </button>
+  <button onclick="showPage('bmi',this)">
+    <span>📊</span>BMI
+  </button>
+  <button onclick="showPage('bmr',this)">
+    <span>🔥</span>BMR
+  </button>
+  <button onclick="showPage('tdee',this)">
+    <span>⚡</span>TDEE
+  </button>
+  <button onclick="showPage('daily',this)">
+    <span>📅</span>Daily
+  </button>
+  <button onclick="showPage('calorie',this)">
+    <span>🍽️</span>Calorie
+  </button>
+</nav>
+
+<script>
+function showPage(page, button) {
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  const selected = document.getElementById(page);
+  if (selected) selected.classList.add('active');
+
+  document.querySelectorAll('.bottom-nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) {
+    button.classList.add('active');
+  } else {
+    const navButton = [...document.querySelectorAll('.bottom-nav button')]
+      .find(btn => btn.getAttribute('onclick').includes("'" + page + "'"));
+    if (navButton) navButton.classList.add('active');
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function calculateBMI() {
+  const age = Number(document.getElementById('bmiAge').value);
+  const height = Number(document.getElementById('bmiHeight').value);
+  const weight = Number(document.getElementById('bmiWeight').value);
+
+  if (!age || !height || !weight ||
+      age < 18 || age > 120 ||
+      height < 50 || height > 250 ||
+      weight < 10 || weight > 500) {
+    alert('Please enter valid adult measurements. This calculator is for adults aged 18 and over.');
+    return;
+  }
+
+  const heightMetres = height / 100;
+  const bmi = weight / (heightMetres * heightMetres);
+
+  let category = '';
+
+  if (bmi < 18.5) {
+    category = 'Below the adult reference range';
+  } else if (bmi < 25) {
+    category = 'Within the adult reference range';
+  } else if (bmi < 30) {
+    category = 'Above the adult reference range';
+  } else {
+    category = 'Higher adult BMI range';
+  }
+
+  document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+  document.getElementById('bmiCategory').textContent = category;
+  document.getElementById('bmiNote').textContent =
+    'BMI is a screening measure, not a diagnosis. It does not describe overall health on its own.';
+
+  document.getElementById('bmiResult').style.display = 'block';
+}
+  
+function calculateBMR() {
+  const age = Number(document.getElementById('bmrAge').value);
+  const height = Number(document.getElementById('bmrHeight').value);
+  const weight = Number(document.getElementById('bmrWeight').value);
+  const sex = document.getElementById('bmrSex').value;
+
+  if (
+    !age || !height || !weight ||
+    age < 18 || age > 120 ||
+    height < 50 || height > 250 ||
+    weight < 10 || weight > 500
+  ) {
+    alert('Please enter valid adult measurements. This calculator is for adults aged 18 and over.');
+    return;
+  }
+
+  let bmr;
+
+  if (sex === 'male') {
+    bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+  } else {
+    bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+  }
+
+  document.getElementById('bmrValue').textContent =
+    Math.round(bmr) + ' kcal/day';
+
+  document.getElementById('bmrDescription').textContent =
+    'This is an estimated amount of energy your body uses at rest. It is not a recommended daily food intake.';
+
+  document.getElementById('bmrResult').style.display = 'block';
+}
+
+function calculateTDEE() {
+  const age = Number(document.getElementById('tdeeAge').value);
+  const height = Number(document.getElementById('tdeeHeight').value);
+  const weight = Number(document.getElementById('tdeeWeight').value);
+  const sex = document.getElementById('tdeeSex').value;
+  const activity = Number(document.getElementById('tdeeActivity').value);
+
+  if (
+    !age || !height || !weight ||
+    age < 18 || age > 120 ||
+    height < 50 || height > 250 ||
+    weight < 10 || weight > 500
+  ) {
+    alert('Please enter valid adult measurements. This calculator is for adults aged 18 and over.');
+    return;
+  }
+
+  let bmr;
+
+  if (sex === 'male') {
+    bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+  } else {
+    bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+  }
+
+  const tdee = bmr * activity;
+
+  document.getElementById('tdeeValue').textContent =
+    Math.round(tdee).toLocaleString('en-IN') + ' kcal/day';
+
+  document.getElementById('tdeeDescription').textContent =
+    'This is an estimate based on your resting energy calculation and selected activity level. Actual energy expenditure varies between individuals.';
+
+  document.getElementById('tdeeResult').style.display = 'block';
+}
+
+const calorieFoodDatabase = [
+  {
+    name: "Boiled Egg",
+    calories: 155,
+    protein: 12.6,
+    carbs: 1.1,
+    fat: 10.6,
+    fiber: 0
+  },
+  {
+    name: "Cooked White Rice",
+    calories: 130,
+    protein: 2.7,
+    carbs: 28.2,
+    fat: 0.3,
+    fiber: 0.4
+  },
+  {
+    name: "Plain Dosa",
+    calories: 168,
+    protein: 4,
+    carbs: 27,
+    fat: 4,
+    fiber: 1.5
+  },
+  {
+    name: "Idli",
+    calories: 58,
+    protein: 2,
+    carbs: 12,
+    fat: 0.4,
+    fiber: 0.8
+  },
+  {
+    name: "Banana",
+    calories: 89,
+    protein: 1.1,
+    carbs: 22.8,
+    fat: 0.3,
+    fiber: 2.6
+  },
+  {
+    name: "Apple",
+    calories: 52,
+    protein: 0.3,
+    carbs: 13.8,
+    fat: 0.2,
+    fiber: 2.4
+  },
+  {
+    name: "Cooked Chicken Breast",
+    calories: 165,
+    protein: 31,
+    carbs: 0,
+    fat: 3.6,
+    fiber: 0
+  },
+  {
+    name: "Whole Milk",
+    calories: 61,
+    protein: 3.2,
+    carbs: 4.8,
+    fat: 3.3,
+    fiber: 0
+  }
+    ,
+  {
+    name: "Orange",
+    calories: 47, protein: 0.9, carbs: 11.8,
+    fat: 0.1, fiber: 2.4
+  },
+  {
+    name: "Grapes",
+    calories: 69, protein: 0.7, carbs: 18.1,
+    fat: 0.2, fiber: 0.9
+  },
+  {
+    name: "Papaya",
+    calories: 43, protein: 0.5, carbs: 10.8,
+    fat: 0.3, fiber: 1.7
+  },
+  {
+    name: "Mango",
+    calories: 60, protein: 0.8, carbs: 15,
+    fat: 0.4, fiber: 1.6
+  },
+  {
+    name: "Watermelon",
+    calories: 30, protein: 0.6, carbs: 7.6,
+    fat: 0.2, fiber: 0.4
+  },
+  {
+    name: "Pineapple",
+    calories: 50, protein: 0.5, carbs: 13.1,
+    fat: 0.1, fiber: 1.4
+  },
+  {
+    name: "Guava",
+    calories: 68, protein: 2.6, carbs: 14.3,
+    fat: 1, fiber: 5.4
+  },
+  {
+    name: "Avocado",
+    calories: 160, protein: 2, carbs: 8.5,
+    fat: 14.7, fiber: 6.7
+  },
+  {
+    name: "Strawberry",
+    calories: 32, protein: 0.7, carbs: 7.7,
+    fat: 0.3, fiber: 2
+  },
+  {
+    name: "Pear",
+    calories: 57, protein: 0.4, carbs: 15.2,
+    fat: 0.1, fiber: 3.1
+  },
+  {
+    name: "Kiwi",
+    calories: 61, protein: 1.1, carbs: 14.7,
+    fat: 0.5, fiber: 3
+  },
+  {
+    name: "Pomegranate",
+    calories: 83, protein: 1.7, carbs: 18.7,
+    fat: 1.2, fiber: 4
+  },
+  {
+    name: "Peach",
+    calories: 39, protein: 0.9, carbs: 9.5,
+    fat: 0.3, fiber: 1.5
+  }
+    ,
+  {
+    name: "Cucumber",
+    calories: 15, protein: 0.7, carbs: 3.6,
+    fat: 0.1, fiber: 0.5
+  },
+  {
+    name: "Carrot",
+    calories: 41, protein: 0.9, carbs: 9.6,
+    fat: 0.2, fiber: 2.8
+  },
+  {
+    name: "Raw Potato",
+    calories: 77, protein: 2, carbs: 17.5,
+    fat: 0.1, fiber: 2.2
+  },
+  {
+    name: "Sweet Potato",
+    calories: 86, protein: 1.6, carbs: 20.1,
+    fat: 0.1, fiber: 3
+  },
+  {
+    name: "Onion",
+    calories: 40, protein: 1.1, carbs: 9.3,
+    fat: 0.1, fiber: 1.7
+  },
+  {
+    name: "Broccoli",
+    calories: 34, protein: 2.8, carbs: 6.6,
+    fat: 0.4, fiber: 2.6
+  },
+  {
+    name: "Cauliflower",
+    calories: 25, protein: 1.9, carbs: 5,
+    fat: 0.3, fiber: 2
+  },
+  {
+    name: "Cabbage",
+    calories: 25, protein: 1.3, carbs: 5.8,
+    fat: 0.1, fiber: 2.5
+  },
+  {
+    name: "Beetroot",
+    calories: 43, protein: 1.6, carbs: 9.6,
+    fat: 0.2, fiber: 2.8
+  },
+  {
+    name: "Pumpkin",
+    calories: 26, protein: 1, carbs: 6.5,
+    fat: 0.1, fiber: 0.5
+  },
+  {
+    name: "Brinjal (Eggplant)",
+    calories: 25, protein: 1, carbs: 6,
+    fat: 0.2, fiber: 3
+  },
+  {
+    name: "Green Beans",
+    calories: 31, protein: 1.8, carbs: 7,
+    fat: 0.2, fiber: 2.7
+  },
+  {
+    name: "Green Capsicum",
+    calories: 20, protein: 0.9, carbs: 4.6,
+    fat: 0.2, fiber: 1.7
+  }
+    ,
+  {
+    name: "Raw Whole Egg",
+    calories: 143, protein: 12.6, carbs: 0.7,
+    fat: 9.5, fiber: 0
+  },
+  {
+    name: "Egg White",
+    calories: 52, protein: 10.9, carbs: 0.7,
+    fat: 0.2, fiber: 0
+  },
+  {
+    name: "Egg Yolk",
+    calories: 322, protein: 15.9, carbs: 3.6,
+    fat: 26.5, fiber: 0
+  },
+  {
+    name: "Skimmed Milk",
+    unit: "ml",
+    calories: 34, protein: 3.4, carbs: 5,
+    fat: 0.1, fiber: 0
+  },
+  {
+    name: "Low-Fat Milk",
+    unit: "ml",
+    calories: 47, protein: 3.3, carbs: 4.8,
+    fat: 1.5, fiber: 0
+  },
+  {
+    name: "Plain Curd",
+    calories: 61, protein: 3.5, carbs: 4.7,
+    fat: 3.3, fiber: 0
+  },
+  {
+    name: "Greek Yogurt",
+    calories: 97, protein: 9, carbs: 3.9,
+    fat: 5, fiber: 0
+  },
+  {
+    name: "Paneer",
+    calories: 265, protein: 18.3, carbs: 1.2,
+    fat: 20.8, fiber: 0
+  },
+  {
+    name: "Cheddar Cheese",
+    calories: 403, protein: 24.9, carbs: 1.3,
+    fat: 33.1, fiber: 0
+  },
+  {
+    name: "Mozzarella Cheese",
+    calories: 280, protein: 28, carbs: 3.1,
+    fat: 17, fiber: 0
+  },
+  {
+    name: "Butter",
+    calories: 717, protein: 0.9, carbs: 0.1,
+    fat: 81.1, fiber: 0
+  },
+  {
+    name: "Ghee",
+    calories: 900, protein: 0, carbs: 0,
+    fat: 100, fiber: 0
+  },
+  {
+    name: "Buttermilk",
+    unit: "ml",
+    calories: 40, protein: 3.3, carbs: 4.8,
+    fat: 0.9, fiber: 0
+  }
+    ,
+  {
+    name: "Cashews",
+    calories: 553, protein: 18.2, carbs: 30.2,
+    fat: 43.9, fiber: 3.3
+  },
+  {
+    name: "Walnuts",
+    calories: 654, protein: 15.2, carbs: 13.7,
+    fat: 65.2, fiber: 6.7
+  },
+  {
+    name: "Peanuts",
+    calories: 567, protein: 25.8, carbs: 16.1,
+    fat: 49.2, fiber: 8.5
+  },
+  {
+    name: "Pistachios",
+    calories: 560, protein: 20.2, carbs: 27.2,
+    fat: 45.3, fiber: 10.6
+  },
+  {
+    name: "Chia Seeds",
+    calories: 486, protein: 16.5, carbs: 42.1,
+    fat: 30.7, fiber: 34.4
+  },
+  {
+    name: "Flaxseeds",
+    calories: 534, protein: 18.3, carbs: 28.9,
+    fat: 42.2, fiber: 27.3
+  },
+  {
+    name: "Pumpkin Seeds",
+    calories: 559, protein: 30.2, carbs: 10.7,
+    fat: 49.1, fiber: 6
+  }
+    ,
+  {
+    name: "White Rice (Raw)",
+    calories: 365, protein: 7.1, carbs: 80,
+    fat: 0.7, fiber: 1.3
+  },
+  {
+    name: "Brown Rice (Raw)",
+    calories: 370, protein: 7.9, carbs: 77.2,
+    fat: 2.9, fiber: 3.5
+  },
+  {
+    name: "Wheat Flour",
+    calories: 364, protein: 10.3, carbs: 76.3,
+    fat: 1, fiber: 2.7
+  },
+  {
+    name: "Whole Wheat",
+    calories: 340, protein: 13.2, carbs: 72,
+    fat: 2.5, fiber: 10.7
+  },
+  {
+    name: "Quinoa (Dry)",
+    calories: 368, protein: 14.1, carbs: 64.2,
+    fat: 6.1, fiber: 7
+  },
+  {
+    name: "Lentils (Dry)",
+    calories: 352, protein: 24.6, carbs: 63.4,
+    fat: 1.1, fiber: 10.7
+  },
+  {
+    name: "Chickpeas (Dry)",
+    calories: 378, protein: 20.5, carbs: 63,
+    fat: 6, fiber: 12.2
+  },
+  {
+    name: "Green Gram (Dry)",
+    calories: 347, protein: 23.9, carbs: 62.6,
+    fat: 1.2, fiber: 16.3
+  },
+  {
+    name: "Kidney Beans (Dry)",
+    calories: 333, protein: 23.6, carbs: 60,
+    fat: 0.8, fiber: 24.9
+  },
+  {
+    name: "Black Beans (Dry)",
+    calories: 341, protein: 21.6, carbs: 62.4,
+    fat: 1.4, fiber: 15.5
+  },
+  {
+    name: "Sweet Corn",
+    calories: 86, protein: 3.3, carbs: 19,
+    fat: 1.4, fiber: 2.7
+  },
+  {
+    name: "Barley (Dry)",
+    calories: 354, protein: 12.5, carbs: 73.5,
+    fat: 2.3, fiber: 17.3
+  },
+  {
+    name: "Rolled Oats (Cooked)",
+    calories: 71, protein: 2.5, carbs: 12,
+    fat: 1.5, fiber: 1.7
+  }
+    ,
+  {
+    name: "Chicken Breast (Raw)",
+    calories: 120, protein: 22.5, carbs: 0,
+    fat: 2.6, fiber: 0
+  },
+  {
+    name: "Chicken Thigh (Raw)",
+    calories: 121, protein: 19.7, carbs: 0,
+    fat: 3.9, fiber: 0
+  },
+  {
+    name: "Chicken Liver (Raw)",
+    calories: 119, protein: 16.9, carbs: 0.7,
+    fat: 4.8, fiber: 0
+  },
+  {
+    name: "Turkey Breast (Raw)",
+    calories: 114, protein: 23.7, carbs: 0.1,
+    fat: 1.5, fiber: 0
+  },
+  {
+    name: "Salmon (Raw)",
+    calories: 208, protein: 20.4, carbs: 0,
+    fat: 13.4, fiber: 0
+  },
+  {
+    name: "Tuna (Canned in Water)",
+    calories: 116, protein: 25.5, carbs: 0,
+    fat: 0.8, fiber: 0
+  },
+  {
+    name: "Prawns (Raw)",
+    calories: 85, protein: 20.1, carbs: 0,
+    fat: 0.5, fiber: 0
+  },
+  {
+    name: "Cod Fish (Raw)",
+    calories: 82, protein: 17.8, carbs: 0,
+    fat: 0.7, fiber: 0
+  },
+  {
+    name: "Tilapia (Raw)",
+    calories: 96, protein: 20.1, carbs: 0,
+    fat: 1.7, fiber: 0
+  },
+  {
+    name: "Lean Beef Mince (Raw)",
+    calories: 152, protein: 20.9, carbs: 0,
+    fat: 7, fiber: 0
+  }
+    ,
+  {
+    name: "Mushrooms",
+    calories: 22, protein: 3.1, carbs: 3.3,
+    fat: 0.3, fiber: 1
+  },
+  {
+    name: "Garlic",
+    calories: 149, protein: 6.4, carbs: 33.1,
+    fat: 0.5, fiber: 2.1
+  },
+  {
+    name: "Ginger",
+    calories: 80, protein: 1.8, carbs: 17.8,
+    fat: 0.8, fiber: 2
+  },
+  {
+    name: "Green Peas",
+    calories: 81, protein: 5.4, carbs: 14.5,
+    fat: 0.4, fiber: 5.1
+  },
+  {
+    name: "Lettuce",
+    calories: 15, protein: 1.4, carbs: 2.9,
+    fat: 0.2, fiber: 1.3
+  },
+  {
+    name: "Zucchini",
+    calories: 17, protein: 1.2, carbs: 3.1,
+    fat: 0.3, fiber: 1
+  },
+  {
+    name: "Radish",
+    calories: 16, protein: 0.7, carbs: 3.4,
+    fat: 0.1, fiber: 1.6
+  },
+  {
+    name: "Okra (Ladies Finger)",
+    calories: 33, protein: 1.9, carbs: 7.5,
+    fat: 0.2, fiber: 3.2
+  },
+  {
+    name: "Fresh Coconut",
+    calories: 354, protein: 3.3, carbs: 15.2,
+    fat: 33.5, fiber: 9
+  },
+  {
+    name: "Coconut Water",
+    unit: "ml",
+    calories: 19, protein: 0.7, carbs: 3.7,
+    fat: 0.2, fiber: 1.1
+  },
+  {
+    name: "Dates (Dried)",
+    calories: 282, protein: 2.5, carbs: 75,
+    fat: 0.4, fiber: 8
+  },
+  {
+    name: "Raisins",
+    calories: 299, protein: 3.1, carbs: 79.2,
+    fat: 0.5, fiber: 3.7
+  },
+  {
+    name: "Dried Figs",
+    calories: 249, protein: 3.3, carbs: 63.9,
+    fat: 0.9, fiber: 9.8
+  }
+];
+  let selectedCalorieFood = null;
+let selectedDailyFood = null;
+
+function searchDailyFood() {
+  const query = document.getElementById("dailyFoodSearch")
+    .value.trim().toLowerCase();
+
+  const results = document.getElementById("dailyFoodResults");
+  results.innerHTML = "";
+
+  if (!query) return;
+
+  const matches = calorieFoodDatabase.filter(food =>
+    food.name.toLowerCase().includes(query)
+  );
+
+  if (matches.length === 0) {
+    results.textContent = "No matching food found.";
+    return;
+  }
+
+  matches.forEach(food => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "calculate";
+    button.style.display = "block";
+    button.style.width = "100%";
+    button.style.marginTop = "8px";
+    button.textContent = food.name;
+
+    button.addEventListener("click", () => {
+  selectedDailyFood = food;
+
+  document.getElementById("dailyFoodSearch").value =
+    food.name;
+
+  document.getElementById("dailyQuantity").value = 100;
+
+  results.innerHTML = "";
+    });
+
+    results.appendChild(button);
+  });
+}
+  function addDailyFood() {
+  const meal = document.getElementById("dailyMeal").value;
+  const quantity = Number(
+    document.getElementById("dailyQuantity").value
+  );
+
+  if (!selectedDailyFood) {
+    alert("Please select a food from the database.");
+    return;
+  }
+
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    alert("Please enter a valid quantity.");
+    return;
+  }
+
+  const foodName = selectedDailyFood.name;
+  const calories = selectedDailyFood.calories * quantity / 100;
+
+  const today = new Date().toLocaleDateString("en-CA");
+
+  const entries = JSON.parse(
+    localStorage.getItem("dailyFoodEntries") || "[]"
+  );
+
+  entries.push({
+    date: today,
+    meal: meal,
+    name: foodName,
+    quantity: quantity,
+    calories: calories
+  });
+
+  localStorage.setItem(
+    "dailyFoodEntries",
+    JSON.stringify(entries)
+  );
+
+  document.getElementById("dailyFoodMessage").textContent =
+    "Food entry saved successfully!";
+
+  document.getElementById("dailyQuantity").value = "";
+  selectedDailyFood = null;
+
+  document.getElementById("dailyFoodSearch").value = "";
+  document.getElementById("dailyFoodResults").innerHTML = "";
+
+
+  renderDailyFoodEntries();
+  }
+  function renderDailyFoodEntries() {
+  const container = document.getElementById("dailyFoodEntries");
+  const today = new Date().toLocaleDateString("en-CA");
+
+  const entries = JSON.parse(
+    localStorage.getItem("dailyFoodEntries") || "[]"
+  );
+
+  const todayEntries = entries.filter(entry => entry.date === today);
+
+  container.innerHTML = "";
+
+  if (todayEntries.length === 0) {
+    container.textContent = "No food entries yet today.";
+    return;
+  }
+
+  let total = 0;
+
+  todayEntries.forEach(entry => {
+    total += entry.calories;
+
+    const item = document.createElement("div");
+    item.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = entry.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      entry.meal + " • " + entry.calories.toFixed(1) + " kcal";
+
+    item.appendChild(heading);
+    item.appendChild(details);
+    container.appendChild(item);
+  });
+
+  const totalText = document.createElement("h3");
+  totalText.textContent = "Today's logged total: " + total.toFixed(1) + " kcal";
+
+  container.appendChild(totalText);
+  }
+function searchCalorieFood() {
+  const query = document.getElementById("calorieSearch")
+    .value.trim().toLowerCase();
+
+  const results = document.getElementById("calorieFoodResults");
+  const details = document.getElementById("calorieFoodDetails");
+
+  details.style.display = "none";
+  results.innerHTML = "";
+
+  if (!query) {
+    results.textContent = "Search for a food to get started.";
+    return;
+  }
+
+  const matches = calorieFoodDatabase.filter(food =>
+    food.name.toLowerCase().includes(query)
+  );
+
+  if (matches.length === 0) {
+    results.textContent = "No matching food found in our starter database.";
+    return;
+  }
+
+  matches.forEach(food => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "calculate";
+    button.style.display = "block";
+    button.style.width = "100%";
+    button.style.marginTop = "10px";
+    button.textContent = food.name;
+
+    button.addEventListener("click", () => {
+      selectCalorieFood(food);
+    });
+
+    results.appendChild(button);
+  });
+}
+
+function selectCalorieFood(food) {
+    document.getElementById("calorieSearch").value = food.name;
+
+  document.getElementById("calorieFoodResults").innerHTML = "";
+  selectedCalorieFood = food;
+
+  document.getElementById("calorieSelectedName").textContent =
+    food.name;
+
+  const unit = food.name === "Whole Milk" ? "ml" : "g";
+  const serving = document.getElementById("calorieServing");
+
+  serving.innerHTML = "";
+
+const suggestedServings = {
+  "Boiled Egg": [
+    { label: "1 medium egg (50 g)", amount: 50 },
+    { label: "2 medium eggs (100 g)", amount: 100 }
+  ],
+  "Raw Whole Egg": [
+    { label: "1 large egg (50 g)", amount: 50 },
+    { label: "2 large eggs (100 g)", amount: 100 }
+  ],
+  "Egg Yolk": [
+    { label: "1 egg yolk (17 g)", amount: 17 },
+    { label: "2 egg yolks (34 g)", amount: 34 }
+  ],
+  "Egg White": [
+    { label: "1 egg white (33 g)", amount: 33 },
+    { label: "2 egg whites (66 g)", amount: 66 }
+  ],
+  "Banana": [
+    { label: "1 small banana (100 g)", amount: 100 },
+    { label: "1 medium banana (118 g)", amount: 118 },
+    { label: "1 large banana (136 g)", amount: 136 }
+  ],
+  "Almonds": [
+    { label: "10 almonds (12 g)", amount: 12 },
+    { label: "20 almonds (24 g)", amount: 24 }
+  ],
+  "Whole Milk": [
+    { label: "1 glass (200 ml)", amount: 200 },
+    { label: "1 cup (250 ml)", amount: 250 }
+  ]
+};
+
+const suggestions = suggestedServings[food.name] || [];
+
+suggestions.forEach(item => {
+  const option = document.createElement("option");
+  option.value = item.amount;
+  option.textContent = item.label;
+  serving.appendChild(option);
+});
+
+for (let amount = 5; amount <= 500; amount += 5) {
+  const option = document.createElement("option");
+
+  option.value = amount;
+  option.textContent = amount + " " + unit;
+
+  serving.appendChild(option);
+}
+
+
+  document.getElementById("calorieFoodDetails").style.display = "block";
+  document.getElementById("calorieNutritionResult").style.display = "none";
+}
+  function calculateFoodNutrition() {
+  if (!selectedCalorieFood) return;
+
+  const amount = Number(
+  document.getElementById("calorieServing").value
+);
+
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 10000) {
+    alert("Please enter a valid quantity.");
+    return;
+  }
+
+  const food = selectedCalorieFood;
+  const factor = amount / 100;
+
+  const calories = food.calories * factor;
+  const protein = food.protein * factor;
+  const carbs = food.carbs * factor;
+  const fat = food.fat * factor;
+  const fiber = food.fiber * factor;
+
+  document.getElementById("calorieValue").textContent =
+    calories.toFixed(1) + " kcal";
+
+  document.getElementById("calorieProtein").textContent =
+    protein.toFixed(2) + " g";
+
+  document.getElementById("calorieCarbs").textContent =
+    carbs.toFixed(2) + " g";
+
+  document.getElementById("calorieFat").textContent =
+    fat.toFixed(2) + " g";
+
+  document.getElementById("calorieFiber").textContent =
+    fiber.toFixed(2) + " g";
+
+  document.getElementById("calorieSource").textContent =
+    "DEBUG: Food=" + food.name +
+    " | Quantity=" + amount +
+    " | Protein per 100=" + food.protein +
+    " | Calculated protein=" + protein.toFixed(2);
+
+  document.getElementById("calorieNutritionResult").style.display = "block";
+  }
+// MACRO CALCULATOR
+
+let selectedMacroFood = null;
+
+function searchMacroFood() {
+    const query = document.getElementById("macroSearch")
+        .value.trim().toLowerCase();
+
+    const results = document.getElementById("macroFoodResults");
+    const details = document.getElementById("macroFoodDetails");
+
+    details.style.display = "none";
+    results.innerHTML = "";
+
+    if (!query) {
+        results.textContent = "Search for a food to get started.";
+        return;
+    }
+
+    const matches = calorieFoodDatabase.filter(food =>
+        food.name.toLowerCase().includes(query)
+    );
+
+    if (matches.length === 0) {
+        results.textContent = "No matching food found.";
+        return;
+    }
+
+    matches.forEach(food => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "calculate";
+        button.style.display = "block";
+        button.style.width = "100%";
+        button.style.marginTop = "10px";
+        button.textContent = food.name;
+
+        button.addEventListener("click", () => {
+            selectMacroFood(food);
+        });
+
+        results.appendChild(button);
+    });
+}
+
+function selectMacroFood(food) {
+    selectedMacroFood = food;
+
+    document.getElementById("macroSelectedName").textContent =
+        food.name;
+
+    const unit = food.unit ||
+        (food.name === "Whole Milk" ? "ml" : "g");
+
+    const serving = document.getElementById("macroServing");
+
+    Array.from(serving.options).forEach(option => {
+        option.textContent = option.value + " " + unit;
+    });
+
+    document.getElementById("macroFoodResults").innerHTML = "";
+
+    document.getElementById("macroNutritionResult").style.display =
+        "none";
+
+    document.getElementById("macroFoodDetails").style.display =
+        "block";
+}
+
+function calculateMacroNutrition() {
+    if (!selectedMacroFood) return;
+
+    const amount = Number(
+        document.getElementById("macroServing").value
+    );
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please select a valid serving size.");
+        return;
+    }
+
+    const food = selectedMacroFood;
+    const factor = amount / 100;
+
+    const protein = food.protein * factor;
+    const carbs = food.carbs * factor;
+    const fat = food.fat * factor;
+
+    document.getElementById("macroProtein").textContent =
+        protein.toFixed(2) + " g";
+
+    document.getElementById("macroCarbs").textContent =
+        carbs.toFixed(2) + " g";
+
+    document.getElementById("macroFat").textContent =
+        fat.toFixed(2) + " g";
+
+    document.getElementById("macroNutritionResult").style.display =
+        "block";
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", {
+  updateViaCache: "none"
+})
+    .then(registration => {
+      registration.update();
+      console.log("App update checked");
+    })
+    .then(() => console.log("App is ready for offline use"))
+    .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
+</body>
+</html>
