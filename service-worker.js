@@ -1,4 +1,4 @@
-const CACHE_NAME = "fitmetric-2027-v3";
+const CACHE_NAME = "fitmetric-2027-v5";
 
 const FILES_TO_CACHE = [
   "./",

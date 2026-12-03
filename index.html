@@ -553,6 +553,12 @@ input, select {
   </div>
 
   <div class="card">
+    <label for="dailyHistoryDate">View food diary by date</label>
+<input
+  type="date"
+  id="dailyHistoryDate"
+  onchange="renderDailyFoodEntries()"
+>
     <h2>Today's Entries</h2>
     <div id="dailyFoodEntries"></div>
   </div>
@@ -1389,27 +1395,39 @@ function searchDailyFood() {
 
   renderDailyFoodEntries();
   }
-  function renderDailyFoodEntries() {
+  
+function renderDailyFoodEntries() {
   const container = document.getElementById("dailyFoodEntries");
+
   const today = new Date().toLocaleDateString("en-CA");
+
+  const datePicker = document.getElementById("dailyHistoryDate");
+
+  if (!datePicker.value) {
+    datePicker.value = today;
+  }
+
+  const selectedDate = datePicker.value;
 
   const entries = JSON.parse(
     localStorage.getItem("dailyFoodEntries") || "[]"
   );
 
-  const todayEntries = entries.filter(entry => entry.date === today);
+  const selectedEntries = entries.filter(
+    entry => entry.date === selectedDate
+  );
 
   container.innerHTML = "";
 
-  if (todayEntries.length === 0) {
-    container.textContent = "No food entries yet today.";
+  if (selectedEntries.length === 0) {
+    container.textContent = "No food entries found for this date.";
     return;
   }
 
   let total = 0;
 
-  todayEntries.forEach(entry => {
-    total += entry.calories;
+  selectedEntries.forEach(entry => {
+    total += Number(entry.calories) || 0;
 
     const item = document.createElement("div");
     item.className = "card";
@@ -1419,18 +1437,24 @@ function searchDailyFood() {
 
     const details = document.createElement("p");
     details.textContent =
-      entry.meal + " • " + entry.calories.toFixed(1) + " kcal";
+      entry.meal + " • " +
+      entry.quantity + " g/ml • " +
+      Number(entry.calories).toFixed(1) + " kcal";
 
     item.appendChild(heading);
     item.appendChild(details);
+
     container.appendChild(item);
   });
 
   const totalText = document.createElement("h3");
-  totalText.textContent = "Today's logged total: " + total.toFixed(1) + " kcal";
+
+  totalText.textContent =
+    "Logged total: " + total.toFixed(1) + " kcal";
 
   container.appendChild(totalText);
-  }
+}
+
 function searchCalorieFood() {
   const query = document.getElementById("calorieSearch")
     .value.trim().toLowerCase();
