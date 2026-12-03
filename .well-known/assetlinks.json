@@ -1,0 +1,9 @@
+[{
+"relation": ["delegate_permission/common.handle_all_urls"],
+"target": {
+"namespace": "android_app",
+"package_name": "io.github.adarshmk2227_coder.twa",
+"sha256_cert_fingerprints":
+["4F:75:24:65:3C:AF:F2:68:FA:E2:D0:70:C9:43:D2:AF:40:5F:E5:E1:4D:44:85:B1:04:FF:AB:B9:28:E6:17:3E"]
+}
+}]
